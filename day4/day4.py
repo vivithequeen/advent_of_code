@@ -8,39 +8,45 @@ def read_csv(file):
             master_array.append(l)
     return master_array
 
-input = read_csv("day4\\day4.csv")
+input = read_csv("day4.csv")
+
+new = input
+
+input = [""]
+for n in new:
+    input[0]+=n
 
 print(input)
 
+def dothething(col):
+    for s in col:
+         if len(set(s.replace("?", ""))) > 1:
+             return False
+    return True
 
-
+total= 0
 for code in input:
     l = len(code)
-    print(code)
+    #print(code)
+
     for n in range(len(code)):
-        a = ""
-        for new in code[:n+1]:
-            if(new == "?"):
-                
-                result = code[::n+1]
-               # print(result)
-                result = result.replace("?","")
-                print(f"resuts: {result}")
-                if(result == ""):
-                    a+="r"
-                    continue
-                if(len(set(result))==1):
-                    a+=result[0]
-                    continue
-                else:
-                    continue
-            else:
-                a+=new
-        print(f"newstring: {a}")
+        size = n + 1
+        c = [code[i:i+size] for i in range(0, len(code), size)]
+        c[-1] += "?" * (size - len(c[-1]))
+        #if(len(c) == 1):
+        #    continue
+
+        col = [""] * len(c[0])
+        for i in c:
+
+            for j in range(len(i)):
+                col[j]+=i[j]
+        if(dothething(col) and l >n+1):
+            l = n+1
+    total+=l
 
 
-        guess = (a[:n+1] *int(len(a) / (n+1)) + a[:n+1])[:len(code)]
-       # print(guess, n)
-        if(guess == a):
-            if(n+1 < l): l = n+1
-    print(l)
+    #print(f"best:{l}")
+
+
+print(total)
