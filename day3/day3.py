@@ -17,15 +17,15 @@ for i in range(len(input)):
     print(input[i])
 
     for j in range(len(input[i])):
-        
+
         if(input[i][j]=="#"):
-            
+
             for k in range(len(input[i])-j):
-                
+
                 if(input[i][k+j] == "#"):
                     distance = k
                     print(j,k+j)
-                    
+
                     if(distance>0 and i+distance<len(input)):
                         print(input[i+distance][j+k])
                         if(input[i+distance][j]=="#" and input[i+distance][j+k]=="#"):
