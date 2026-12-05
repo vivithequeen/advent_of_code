@@ -1,4 +1,3 @@
-from turtle import distance
 
 
 def read_csv(file):
