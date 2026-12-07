@@ -9,7 +9,7 @@ def read_csv(file):
             master_array.append(l)
     return master_array
 
-input = read_csv("day7\\day7.csv")
+input = read_csv("day7.csv")
 
 print(input)
 
@@ -19,9 +19,9 @@ commands = []
 for n in input:
     c = [0] * 5
     if(re.search(r"at", n)):
-        c[0] = n[0]
-        split = n.split()
 
+        split = n.split()
+        c[0] = split[0]
         c[1] = split[2]
 
 
@@ -32,10 +32,9 @@ for n in input:
 
 
     if(re.search(r"from", n)):
-        c[0] = n[0]
 
         split = n.split()
-
+        c[0] = split[0]
 
         c[1] = split[3]
         c[2] = split[4]
@@ -65,7 +64,8 @@ dict = {
 }
 depth = 0
 for n in queue:
-    if(depth == 1000):
+    if(depth == 99999):
+        print("ran out of depth")
         break
     if(n[1] == "at"):
         dict[n[0]] = (int(n[2]), int(n[3]))
@@ -80,7 +80,9 @@ for n in queue:
             queue.append(n)
             depth+=1
             continue
-        dict[n[0]] = (int((dict[n[2]][0] + dict[n[2]][0])/2), int((dict[n[2]][1] + dict[n[2]][1])/2))
-        
+        dict[n[0]] = (int((dict[n[2]][0] + dict[n[3]][0])/2), int((dict[n[2]][1] + dict[n[3]][1])/2))
+
 
 print(dict)
+
+print(dict["X"])
